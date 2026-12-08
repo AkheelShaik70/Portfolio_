@@ -1,16 +1,17 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-// base './' makes the build work on GitHub Pages (/Portfolio/) and Vercel (/) alike.
+// base './' keeps asset paths relative so the build works on any host.
 export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          three: ['three', '@react-three/fiber'],
-          motion: ['framer-motion', 'gsap'],
+        manualChunks(id) {
+          if (!/[\\/]node_modules[\\/]/.test(id)) return
+          if (/[\\/](three|@react-three)[\\/]/.test(id)) return 'three'
+          if (/[\\/](framer-motion|gsap)[\\/]/.test(id)) return 'motion'
         },
       },
     },
