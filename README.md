@@ -19,7 +19,7 @@ npm run preview    # serve the production build locally
 
 ## Deploy
 
-### GitHub Pages (https://akheelshaik70.github.io/Portfolio/)
+### GitHub Pages (https://akheelshaik70.github.io/Portfolio_/)
 1. Push this folder to https://github.com/AkheelShaik70/Portfolio (branch `main`):
    ```bash
    git init
